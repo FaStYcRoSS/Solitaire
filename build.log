@@ -1,0 +1,6 @@
+﻿mingw32-make: Entering directory 'E:/Projects/Solitaire'
+echo CXX source/main.cpp
+gcc source/main.cpp -c -o obj/debug/main.o -Iinclude -g -O0 -D_DEBUG
+echo LD build/debug/main.exe
+g++ obj/debug/main.o -o build/debug/main.exe -Llib -lSDL3 -lSDL3_ttf -lSDL3_image -mconsole
+mingw32-make: Leaving directory 'E:/Projects/Solitaire'

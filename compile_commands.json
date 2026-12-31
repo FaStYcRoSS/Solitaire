@@ -1,0 +1,28 @@
+[
+ {
+  "directory": "E:\\Projects\\Solitaire",
+  "arguments": [
+   "g++",
+   "main.cpp",
+   "-c",
+   "-o",
+   "main.o"
+  ],
+  "file": "main.cpp"
+ },
+ {
+  "directory": "E:\\Projects\\Solitaire",
+  "arguments": [
+   "gcc",
+   "source/main.cpp",
+   "-c",
+   "-o",
+   "obj/debug/main.o",
+   "-Iinclude",
+   "-g",
+   "-O0",
+   "-D_DEBUG"
+  ],
+  "file": "source/main.cpp"
+ }
+]
