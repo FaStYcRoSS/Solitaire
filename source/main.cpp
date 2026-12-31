@@ -439,7 +439,7 @@ int main(int argc, char* argv[]) {
                 if (event.button.button == SDL_BUTTON_LEFT) {
                     HitResult hit = CalculateHit(board, layout, event.button.x, event.button.y, false);
                     if (!dragged && event.button.clicks == 2) {
-                        if (TryAutoMoveToFoundation(board, hit)) { continue; }
+                        TryAutoMoveToFoundation(board, hit);
                     }
                     if (!dragged && hit.position >= Waste && event.button.clicks == 1) {
                         fromCard = nullptr;
@@ -552,35 +552,7 @@ int main(int argc, char* argv[]) {
                 break;
             }
         }
-        if (isSolved) {
-            const SDL_MessageBoxButtonData buttons[] = {
-    { SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 1, "Новая игра" },
-    { SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT, 2, "Выход" }
-};
-
-const SDL_MessageBoxData msgData = {
-    SDL_MESSAGEBOX_INFORMATION,
-    window,
-    "Победа!",
-    "Партия завершена. Сыграть ещё раз?",
-    SDL_arraysize(buttons),
-    buttons,
-    nullptr // цветовая схема по умолчанию
-};
-
-int buttonId = 0;
-if (SDL_ShowMessageBox(&msgData, &buttonId)) {
-    if (buttonId == 1) {
-        // перезапуск партии
-        board = Board();
-        board.Shuffle();
-        isSolved = false;
-    } else if (buttonId == 2) {
-        running = false;
-    }
-}
-        }
-        SDL_SetRenderDrawColor(renderer, 25, 100, 45, 255);
+       SDL_SetRenderDrawColor(renderer, 25, 100, 45, 255);
         SDL_RenderClear(renderer);
         if (!board.deck.empty())
             DrawCard(renderer, layout, board.deck.back(), layout.stockPos.x, layout.stockPos.y);
@@ -653,7 +625,35 @@ if (SDL_ShowMessageBox(&msgData, &buttonId)) {
                 tempy += layout.stackStepOpenY;
             }
         }
+        if (isSolved) {
+            const SDL_MessageBoxButtonData buttons[] = {
+                { SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT, 1, "Новая игра" },
+                { SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT, 2, "Выход" }
+            };
 
+            const SDL_MessageBoxData msgData = {
+                SDL_MESSAGEBOX_INFORMATION,
+                window,
+                "Победа!",
+                "Партия завершена. Сыграть ещё раз?",
+                SDL_arraysize(buttons),
+                buttons,
+                nullptr // цветовая схема по умолчанию
+            };
+
+            int buttonId = 0;
+            if (SDL_ShowMessageBox(&msgData, &buttonId)) {
+                if (buttonId == 1) {
+                // перезапуск партии
+                    board = Board();
+                    board.Shuffle();
+                    isSolved = false;
+                } else if (buttonId == 2) {
+                    running = false;
+                }
+            }
+        }
+ 
         SDL_RenderPresent(renderer);
 
     }
